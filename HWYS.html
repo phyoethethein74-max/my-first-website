@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>💜For My Baby💜</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Login Box */
+#loginPage {
+  margin-top: 150px;
+}
+
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4d6d;
+  color: black;
+  cursor: pointer;
+}
+
+/* Letter */
+.letter {
+  display: none;
+  width: 80%;
+  max-width: 400px;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin: 100px auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.letter h1 {
+  color: #ff4d6d;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: purple;
+  font-size: 40px;
+  animation: float 10s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh); opacity: 1;}
+  100% {transform: translateY(-10vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loginPage">
+  <h2>Enter Our Secret Password </h2>
+  <input type="password" id="password">
+  <button onclick="checkPassword()">Enter</button>
+</div>
+
+<div class="letter" id="letter">
+  <h1>🤍 My Baby 🤍 </h1>
+  <p>
+   🎀 Since the day we started dating on 20.11.2023🎀,<br><br>
+    I have loved you more and more with each passing day💗💖.  
+    We argue, we make up, and fall in love again and again🙆.  
+    Now it has been more than two years together✌.👫  
+    Time feels like just a moment💑.  
+    <br><br>
+    Baby, lets never leave each other🙅.  
+    One day, we will get married and build our forever👴👵. 
+  </p>
+  <img src="https://i.ibb.co/v4W5Bj1K/file-000000006c9c71fa938fc791bf19b59f.png"width="200"height="200"
+  style-"border-radius:50%;">
+</div>
+<p id="days"></p>
+
+<script>
+var start = new Date("2023-11-20");
+var now = new Date();
+var diff = now - start;
+var days = Math.floor(diff / (1000*60*60*24));
+
+document.getElementById("days").innerHTML =
+" We have been together for " + days + " days ";
+</script>
+<h2 id="love"></h2>
+
+<script>
+var text="I Love You So Much ";
+var i=0;
+
+function typing(){
+ if(i<text.length){
+  document.getElementById("love").innerHTML+=text.charAt(i);
+  i++;
+  setTimeout(typing,100);
+ }
+}
+
+typing();
+</script>
+<script>
+function checkPassword() {
+  var pass = document.getElementById("password").value;
+
+  if(pass === "201123") {   // ဒီမှာ password ပြောင်းနိုင်
+    setTimeout(function(){
+      document.getElementById("loginPage").style.display = "none";
+      document.getElementById("letter").style.display = "block";
+      createHearts();
+    }, 2000);
+  } else {
+    alert("Wrong Password 😝");
+  }
+}
+
+function createHearts() {
+  for (let i = 0; i < 30; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+    document.body.appendChild(heart);
+  }
+}
+</script>
+<div class="hearts"></div>
+
+<style>
+.hearts{
+ position: fixed;
+ top:0;
+ left:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+}
+
+.heart{
+ position:absolute;
+ color:red;
+ font-size:20px;
+ animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+ 0%{transform:translateY(-100px);}
+ 100%{transform:translateY(100vh);}
+}
+</style>
+
+<script>
+for(let i=0;i<100;i++){
+ let heart=document.createElement("div");
+ heart.className="heart";
+ heart.innerHTML="💜";
+ heart.style.left=Math.random()*100+"%";
+ heart.style.animationDuration=(3+Math.random()*5)+"s";
+ document.querySelector(".hearts").appendChild(heart);
+}
+</script>
+</body>
+</html>
